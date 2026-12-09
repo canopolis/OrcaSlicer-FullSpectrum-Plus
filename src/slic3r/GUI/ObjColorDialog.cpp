@@ -476,6 +476,8 @@ void ObjColorDialog::apply_scaled_size()
     m_scroll->SetMinSize(wxSize(-1, -1));
     const wxSize frame          = GetSize() - GetClientSize();    // title bar + borders
     wxSize target(int(natural_client.x * SIZE_SCALE) + frame.x, int(natural_client.y * SIZE_SCALE) + frame.y);
+    // FullSpectrum Plus 0.9.25: fixed size measured by Arturo on his screen (790 x 858 px, whole window)
+    target = wxSize(790, 858);
 
     const int display = wxDisplay::GetFromWindow(this);
     const wxRect area = wxDisplay(display == wxNOT_FOUND ? 0 : (unsigned) display).GetClientArea();
